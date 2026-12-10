@@ -1,18 +1,3 @@
--- =====================================================================
---  Technische Wissensdatenbank – SQLite-Version (Flyway-Migration)
---  Schema + Inhalte: 13 Kategorien, 57 Artikel, 151 Tags.
---
---  Volltextsuche über FTS5 (in sqlite-jdbc enthalten), z. B.:
---    SELECT a.id, a.slug, a.titel,
---           snippet(artikel_fts, 2, '<mark>', '</mark>', ' … ', 20) AS ausschnitt
---    FROM artikel_fts
---    JOIN artikel a ON a.id = artikel_fts.rowid
---    WHERE artikel_fts MATCH 'drucker* wlan*'
---    ORDER BY bm25(artikel_fts, 10.0, 4.0, 1.0)
---    LIMIT 20;
---  ("wort*" = Wortanfang; Umlaute werden ignoriert: "schlussel" findet "Schlüssel")
--- =====================================================================
-
 
 CREATE TABLE kategorien (
                             id            INTEGER PRIMARY KEY AUTOINCREMENT,
